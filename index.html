@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Now Together</title>
+<meta name="description" content="Training plans, recipes and habit guides from Tatiana Nelson, who competes in NPC Bikini, Masters 45+.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Now Together">
+<meta property="og:description" content="Training plans, recipes and habit guides from Tatiana Nelson, who competes in NPC Bikini, Masters 45+.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap">
+<style>
+/* Layout: a sports-magazine page. Tall condensed headlines set left, flat
+   black / white / gold, square corners, thin rules. Full-width bands for
+   each section (about, shop, coaching, FAQ) under a sticky header. */
+:root {
+  --paper: #ffffff;
+  --chalk: #f2f2ef;        /* tinted band and photo ground */
+  --ink: #16140f;
+  --ink-2: #5d594f;        /* secondary text */
+  --line: #d8d6cd;
+  --gold: #b98f2f;         /* brand gold: fills and large type */
+  --gold-deep: #7d6118;    /* gold for small text on white */
+  --night: #131210;        /* dark bands */
+  --on-night: #f3f1ea;
+  --on-night-2: #aaa69b;
+  --line-night: #35322b;
+  --gold-night: #d3af58;   /* gold on dark */
+  --bronze: #4a3a14;
+  --on-bronze: #eadfbf;
+  --display: "League Gothic", "Oswald", "Arial Narrow", Impact, sans-serif;
+  --text: "Libre Franklin", "Franklin Gothic Medium", "Helvetica Neue", Arial, sans-serif;
+  --voice: "Newsreader", "Iowan Old Style", Georgia, serif;
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--night);
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.75rem);
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--paper);
+}
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.wrap {
+  max-width: 74rem; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 760px) {
+  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+.caps { font: 600 0.75rem/1.4 var(--text); letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ---------- buttons and links ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0.7rem 1.4rem;
+  border: 1.5px solid var(--ink); border-radius: 2px;
+  font: 600 0.8125rem/1 var(--text); letter-spacing: 0.1em; text-transform: uppercase;
+  text-decoration: none; white-space: nowrap;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.btn-ink { background: var(--ink); color: var(--paper); }
+a.btn-ink:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.btn-gold { background: var(--gold-night); border-color: var(--gold-night); color: var(--night); }
+a.btn-gold:hover { background: var(--on-night); border-color: var(--on-night); }
+.btn-sm { min-height: 42px; padding: 0.5rem 1.05rem; }
+.btn.is-off { background: transparent; border-color: var(--line); color: var(--ink-2); }
+.text-link { font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
+.text-link:hover { text-decoration-color: var(--gold); }
+
+/* ---------- draft bar ---------- */
+.draft-bar { background: var(--gold); color: var(--ink); font-size: 0.8125rem; line-height: 1.45; padding-block: 0.55rem; }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--paper); border-bottom: 1px solid var(--ink);
+}
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; min-height: 60px; }
+.brand {
+  font: 400 1.75rem/1 var(--display); letter-spacing: 0.05em; text-transform: uppercase;
+  text-decoration: none; padding-block: 0.5rem;
+}
+.brand img { height: 38px; width: auto; }
+.menu-btn {
+  background: none; border: 0; color: var(--ink); cursor: pointer;
+  font: 600 0.75rem/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 1rem 0 1rem 1rem;
+}
+.nav { display: none; flex-basis: 100%; flex-direction: column; padding-bottom: 1rem; }
+.nav.is-open { display: flex; }
+.nav a:not(.btn) { padding: 0.85rem 0; border-top: 1px solid var(--line); text-decoration: none; font-weight: 500; }
+.nav .btn { margin-top: 0.5rem; }
+@media (min-width: 760px) {
+  .menu-btn { display: none; }
+  .nav { display: flex; flex-basis: auto; flex-direction: row; align-items: center; gap: 2.25rem; padding: 0; }
+  .nav a:not(.btn) { padding: 0.4rem 0; border: 0; font-size: 0.9375rem; }
+  .nav a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+  .nav .btn { margin: 0; }
+}
+
+/* ---------- hero ---------- */
+.hero-grid { display: grid; gap: 2rem; padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero-main { display: grid; gap: 1.5rem; align-content: end; }
+.hero h1 {
+  font: 400 clamp(4.4rem, 17vw, 11rem)/0.84 var(--display);
+  text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance;
+}
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero-lede { max-width: 34ch; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.5; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.hero .photo { aspect-ratio: 5 / 4; }
+@media (min-width: 900px) {
+  .hero.has-photo .hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+  .hero.has-photo h1 { font-size: clamp(5rem, 11.5vw, 10.5rem); }
+  .hero .photo { aspect-ratio: 4 / 5; }
+}
+
+.strip { border-block: 1px solid var(--ink); }
+.strip ul { display: flex; flex-wrap: wrap; gap: 0.3rem 2.5rem; padding-block: 0.9rem; }
+
+/* ---------- photos ---------- */
+.photo { max-width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--chalk); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.ph {
+  display: grid; place-items: center; border: 1px solid var(--line);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--line) calc(50% - 0.5px), var(--line) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    var(--chalk);
+}
+.ph figcaption { background: var(--chalk); padding: 0.5rem 0.9rem; text-align: center; color: var(--ink-2); }
+
+/* ---------- bands ---------- */
+.band { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.band-chalk { background: var(--chalk); }
+.band-night { background: var(--night); color: var(--on-night); }
+.h2 { font: 400 clamp(3rem, 8vw, 5.25rem)/0.9 var(--display); text-transform: uppercase; letter-spacing: 0.01em; text-wrap: balance; }
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: clamp(1.75rem, 4vw, 3rem); }
+.section-head p { max-width: 38ch; color: var(--ink-2); }
+.band-night .section-head p { color: var(--on-night-2); }
+
+/* ---------- about ---------- */
+.about-grid { display: grid; gap: 2.5rem; }
+.about-text { display: grid; gap: 1.5rem; max-width: 40rem; }
+.voice { font: italic 400 clamp(1.5rem, 3.2vw, 2.125rem)/1.3 var(--voice); text-wrap: pretty; }
+.band-chalk .photo, .band-chalk .ph, .band-chalk .ph figcaption { background-color: var(--paper); }
+.facts { border-top: 1px solid var(--ink); margin-top: 0.5rem; }
+.facts div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--ink-2); padding-top: 0.2rem; }
+@media (min-width: 900px) {
+  .about-grid.has-photo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+}
+
+/* ---------- shop ---------- */
+.products { display: grid; gap: 2.25rem 1.5rem; }
+.product { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.1rem; align-items: start; }
+.product-body { display: flex; flex-direction: column; gap: 0.45rem; min-width: 0; height: 100%; }
+.product .kind { color: var(--ink-2); }
+.product h3 { font: 600 1.125rem/1.3 var(--text); }
+.product .desc { font-size: 0.9375rem; line-height: 1.5; color: var(--ink-2); }
+.buy { margin-top: auto; padding-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; }
+.price { font: 400 2rem/1 var(--display); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+
+.cover {
+  container-type: inline-size; position: relative; overflow: hidden;
+  max-width: 100%; aspect-ratio: 4 / 5; padding: 8%;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover-small { font: 600 0.5rem/1.3 var(--text); font-size: clamp(0.4375rem, 4.2cqw, 0.75rem); letter-spacing: 0.16em; text-transform: uppercase; }
+.cover-title { font: 400 1.6rem/0.9 var(--display); font-size: 19cqw; text-transform: uppercase; letter-spacing: 0.01em; overflow-wrap: break-word; }
+.c-night { background: var(--night); color: var(--on-night); }
+.c-night .cover-title { color: var(--gold-night); }
+.c-gold { background: var(--gold); color: var(--ink); }
+.c-chalk { background: var(--chalk); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.c-bronze { background: var(--bronze); color: var(--on-bronze); }
+.c-bronze .cover-title { color: var(--gold-night); }
+
+@media (min-width: 640px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+}
+@media (min-width: 1000px) {
+  .products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.steps { display: grid; gap: 1rem 2rem; margin-top: clamp(2.5rem, 6vw, 4rem); padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+.steps li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.75rem; align-items: baseline; }
+.steps .n { font: 400 2.25rem/1 var(--display); color: var(--gold); }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- coaching ---------- */
+.services { border-top: 1px solid var(--line-night); }
+.service { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line-night); }
+.service h3 { font: 400 clamp(1.9rem, 4.5vw, 2.75rem)/1 var(--display); text-transform: uppercase; letter-spacing: 0.015em; }
+.service p { order: 3; flex-basis: 100%; color: var(--on-night-2); max-width: 48ch; }
+.service .status { color: var(--gold-night); white-space: nowrap; }
+.services-cta { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; color: var(--on-night-2); }
+
+/* ---------- FAQ ---------- */
+.faq-grid { display: grid; gap: 2rem; }
+.faq-aside { display: grid; gap: 1rem; align-content: start; }
+.faq-aside p { color: var(--ink-2); max-width: 30ch; }
+.faq-list { border-top: 1px solid var(--ink); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+  padding-block: 1.1rem; cursor: pointer; font-weight: 600; list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; flex: none; font: 400 1.5rem/0.8 var(--text); color: var(--gold-deep); }
+.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list .answer { padding-bottom: 1.25rem; max-width: 60ch; color: var(--ink-2); }
+@media (min-width: 900px) {
+  .faq-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2rem, 6vw, 6rem); }
+}
+
+/* ---------- footer ---------- */
+.footer { background: var(--night); color: var(--on-night); padding-block: clamp(3rem, 7vw, 5rem) 2rem; overflow: hidden; }
+.footer-top { display: grid; gap: 2rem; }
+.footer-lead { display: grid; gap: 1.25rem; justify-items: start; }
+.footer-lead .voice { max-width: 18ch; }
+.footer-col { display: grid; gap: 0.5rem; align-content: start; }
+.footer-col h2 { color: var(--on-night-2); margin-bottom: 0.25rem; }
+.footer-col a { text-decoration: none; }
+.footer-col a:hover { color: var(--gold-night); }
+.footer-brand {
+  font: 400 clamp(3.5rem, 20vw, 15.5rem)/0.8 var(--display); text-transform: uppercase; letter-spacing: 0.01em;
+  color: var(--gold-night); white-space: nowrap; margin-block: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+}
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; border-top: 1px solid var(--line-night); padding-top: 1.25rem; }
+.fine { font-size: 0.8125rem; line-height: 1.5; color: var(--on-night-2); max-width: 70ch; }
+@media (min-width: 760px) {
+  .footer-top { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: clamp(2.5rem, 6vw, 5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <noscript><p style="padding:2rem">This site needs JavaScript turned on.</p></noscript>
+</div>
+
+<script>
+/* =====================================================================
+   EDIT EVERYTHING ON THE SITE HERE.
+   - Text goes between the quotes.
+   - To add a product, service or question, copy one { ... } block,
+     paste it after a comma, and change the words.
+   - "url" on a product is its checkout link from your store (Payhip,
+     Gumroad, etc.). Until it is filled in, the product shows
+     "Coming soon" with no price. Add the link and the price and Buy
+     button appear.
+   - Photos and the logo: put the image file next to this page and write
+     its name between the quotes, for example  photo: "tatiana.jpg",
+   - Set  draft: false  when the site is ready. That removes the gold
+     "Draft preview" bar and any empty photo boxes.
+   ===================================================================== */
+const SITE = {
+  draft: false,
+  brand: "Now Together",
+  owner: "Tatiana Nelson",
+  logo: "",
+  instagram: "https://www.instagram.com/nowt.ogether1/",
+  instagramHandle: "@nowt.ogether1",
+  email: "",
+  currency: "USD",
+
+  hero: {
+    headline: "Strong for the long run.",
+    accent: "long run.",            // the part of the headline shown in gold
+    text: "Training plans, recipes and habit guides from Tatiana Nelson.",
+    photo: "",
+    photoHint: "Tatiana training or on stage",
+    facts: [],                      // optional: short facts shown in a strip under the headline
+  },
+
+  // Draft wording. Rewrite this in Tatiana's own words.
+  about: {
+    title: "About Tatiana",
+    lead: "I compete in NPC Bikini, Masters 45+, and I care most about staying strong for decades.",
+    paragraphs: [
+      "Now Together is where I share how I train, what I cook and the habits that keep me consistent.",
+    ],
+    photo: "",
+    photoHint: "Portrait of Tatiana",
+    facts: [],                      // optional: rows like ["Focus", "Strength and longevity"]
+  },
+
+  shop: {
+    title: "Guides & plans",
+    intro: "Launching soon.",
+    steps: [],                      // optional: short "how buying works" steps under the products
+  },
+
+  // Sample products. Replace with the real ones.
+  // cover: night, gold, chalk or bronze. Or set image: "file.jpg" to use a picture.
+  products: [
+    {
+      title: "Strong at Any Age",
+      kind: "Training plan",
+      spec: "8 weeks · 3 days a week",
+      description: "",
+      price: 29,
+      url: "",
+      image: "",
+      cover: "night",
+    },
+    {
+      title: "Longevity Kitchen",
+      kind: "Recipes",
+      spec: "30 recipes",
+      description: "",
+      price: 17,
+      url: "",
+      image: "",
+      cover: "gold",
+    },
+    {
+      title: "Stage Ready at 45+",
+      kind: "Competition prep",
+      spec: "12 weeks",
+      description: "",
+      price: 49,
+      url: "",
+      image: "",
+      cover: "bronze",
+    },
+    {
+      title: "Start Incredibly Small",
+      kind: "Habit guide",
+      spec: "7 days",
+      description: "",
+      price: 0,
+      url: "",
+      image: "",
+      cover: "chalk",
+    },
+  ],
+
+  // Sample services. Replace with what Tatiana plans to offer.
+  coaching: {
+    title: "Work with me",
+    intro: "Opening soon.",
+    services: [
+      { name: "1:1 online coaching", description: "", status: "" },
+      { name: "Competition prep", description: "", status: "" },
+      { name: "The Now Together challenge", description: "", status: "" },
+    ],
+    button: "Join the list on Instagram",
+    note: "",
+  },
+
+  // Draft answers. Check each one, especially refunds.
+  faq: {
+    title: "Questions",
+    items: [
+      { q: "How do I get my guide?", a: "A download link is emailed to you right after checkout." },
+      { q: "What format are the guides?", a: "PDF. They open on any phone, tablet or computer." },
+      { q: "Can I get a refund?", a: "Guides are digital, so sales are final. If your file has a problem, message me and I will fix it." },
+      { q: "Is this medical advice?", a: "No. Talk to your doctor before starting a new training or eating plan." },
+    ],
+  },
+
+  footerLine: "Be part of creating meaningful change.",
+  disclaimer: "General fitness and nutrition information, not medical advice.",
+};
+
+/* ---------- rendering (no need to edit below) ---------- */
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hasUrl = (u) => typeof u === "string" && u.trim() !== "" && u.trim() !== "#";
+const money = (n) => {
+  if (!n) return "Free";
+  try {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: SITE.currency, minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+  } catch (e) { return "$" + n; }
+};
+const igLink = (text, cls) => hasUrl(SITE.instagram)
+  ? `<a class="${cls}" href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(text)}</a>` : "";
+
+function accent(text, part) {
+  const t = esc(text), p = esc(part || "");
+  const i = p ? t.toLowerCase().lastIndexOf(p.toLowerCase()) : -1;
+  return i < 0 ? t : `${t.slice(0, i)}<em>${t.slice(i, i + p.length)}</em>${t.slice(i + p.length)}`;
+}
+
+function photo(src, alt, hint) {
+  if (src) return `<figure class="photo"><img src="${esc(src)}" alt="${esc(alt)}"></figure>`;
+  if (!SITE.draft) return "";
+  return `<figure class="photo ph"><figcaption class="caps">Photo<br>${esc(hint)}</figcaption></figure>`;
+}
+
+function buyButton(p) {
+  const label = p.price ? "Buy" : "Get it free";
+  if (hasUrl(p.url)) return `<a class="btn btn-ink btn-sm" href="${esc(p.url)}">${label}</a>`;
+  return SITE.draft
+    ? `<span class="btn btn-ink btn-sm" title="No checkout link yet">${label}</span>`
+    : `<span class="btn btn-sm is-off">Coming soon</span>`;
+}
+
+function draftBar() {
+  return SITE.draft
+    ? `<div class="draft-bar"><div class="wrap">Draft preview with sample content.</div></div>`
+    : "";
+}
+
+function header() {
+  const brand = SITE.logo ? `<img src="${esc(SITE.logo)}" alt="${esc(SITE.brand)}">` : esc(SITE.brand);
+  return `
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="#top">${brand}</a>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <a href="#about">About</a>
+          <a href="#coaching">Coaching</a>
+          <a href="#faq">FAQ</a>
+          <a class="btn btn-ink btn-sm" href="#shop">Shop</a>
+        </nav>
+      </div>
+    </header>`;
+}
+
+function hero() {
+  const h = SITE.hero;
+  const fig = photo(h.photo, SITE.owner, h.photoHint);
+  return `
+    <section class="hero ${fig ? "has-photo" : ""}">
+      <div class="wrap hero-grid">
+        <div class="hero-main">
+          <h1>${accent(h.headline, h.accent)}</h1>
+          <p class="hero-lede">${esc(h.text)}</p>
+          <div class="hero-actions">
+            <a class="btn btn-ink" href="#shop">Shop the guides</a>
+            <a class="text-link" href="#about">About ${esc(SITE.owner.split(" ")[0])}</a>
+          </div>
+        </div>
+        ${fig}
+      </div>
+      ${h.facts && h.facts.length ? `<div class="strip"><ul class="wrap">${h.facts.map((f) => `<li class="caps">${esc(f)}</li>`).join("")}</ul></div>` : ""}
+    </section>`;
+}
+
+function about() {
+  const a = SITE.about;
+  const fig = photo(a.photo, SITE.owner, a.photoHint);
+  return `
+    <section class="band band-chalk" id="about">
+      <div class="wrap about-grid ${fig ? "has-photo" : ""}">
+        ${fig}
+        <div class="about-text">
+          <h2 class="h2">${esc(a.title)}</h2>
+          <p class="voice">${esc(a.lead)}</p>
+          ${(a.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+          ${a.facts && a.facts.length ? `<dl class="facts">${a.facts.map(([k, v]) => `<div><dt class="caps">${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+        </div>
+      </div>
+    </section>`;
+}
+
+function product(p) {
+  const cover = p.image
+    ? `<div class="cover"><img src="${esc(p.image)}" alt="${esc(p.title)} cover"></div>`
+    : `<div class="cover c-${esc(p.cover || "night")}" aria-hidden="true">
+         <span class="cover-small">${esc(SITE.brand)}</span>
+         <span class="cover-title">${esc(p.title)}</span>
+         <span class="cover-small">${esc(p.spec || p.kind)}</span>
+       </div>`;
+  return `
+    <article class="product">
+      ${cover}
+      <div class="product-body">
+        <span class="kind caps">${esc(p.kind)}</span>
+        <h3>${esc(p.title)}</h3>
+        ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
+        <div class="buy">${hasUrl(p.url) || SITE.draft ? `<span class="price">${money(p.price)}</span>` : ""}${buyButton(p)}</div>
+      </div>
+    </article>`;
+}
+
+function shop() {
+  const s = SITE.shop;
+  if (!SITE.products || !SITE.products.length) return "";
+  return `
+    <section class="band" id="shop">
+      <div class="wrap">
+        <div class="section-head"><h2 class="h2">${esc(s.title)}</h2>${s.intro ? `<p>${esc(s.intro)}</p>` : ""}</div>
+        <div class="products">${SITE.products.map(product).join("")}</div>
+        ${s.steps && s.steps.length ? `<ol class="steps">${s.steps.map((t, i) => `<li><span class="n" aria-hidden="true">${i + 1}</span><span>${esc(t)}</span></li>`).join("")}</ol>` : ""}
+      </div>
+    </section>`;
+}
+
+function coaching() {
+  const c = SITE.coaching;
+  if (!c || !c.services || !c.services.length) return "";
+  return `
+    <section class="band band-night" id="coaching">
+      <div class="wrap">
+        <div class="section-head"><h2 class="h2">${esc(c.title)}</h2>${c.intro ? `<p>${esc(c.intro)}</p>` : ""}</div>
+        <ul class="services">
+          ${c.services.map((s) => `<li class="service"><h3>${esc(s.name)}</h3>${s.status ? `<span class="status caps">${esc(s.status)}</span>` : ""}${s.description ? `<p>${esc(s.description)}</p>` : ""}</li>`).join("")}
+        </ul>
+        <div class="services-cta">${igLink(c.button, "btn btn-gold")}${c.note ? `<span>${esc(c.note)}</span>` : ""}</div>
+      </div>
+    </section>`;
+}
+
+function faq() {
+  const f = SITE.faq;
+  if (!f || !f.items || !f.items.length) return "";
+  return `
+    <section class="band" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-aside">
+          <h2 class="h2">${esc(f.title)}</h2>
+          <p>Something else? ${igLink("Message me on Instagram", "text-link")}.</p>
+        </div>
+        <div class="faq-list">
+          ${f.items.map((it) => `<details><summary>${esc(it.q)}</summary><p class="answer">${esc(it.a)}</p></details>`).join("")}
+        </div>
+      </div>
+    </section>`;
+}
+
+function footer() {
+  const contact = SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : "";
+  return `
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-lead">
+            ${SITE.footerLine ? `<p class="voice">${esc(SITE.footerLine)}</p>` : ""}
+            ${igLink("Follow on Instagram", "btn btn-gold")}
+          </div>
+          ${contact ? `<div class="footer-col">${contact}</div>` : ""}
+        </div>
+        <p class="footer-brand" aria-hidden="true">${esc(SITE.brand)}</p>
+        <div class="footer-bottom">
+          <p class="fine">${esc(SITE.disclaimer)}</p>
+          <p class="fine">© ${new Date().getFullYear()} ${esc(SITE.brand)}</p>
+        </div>
+      </div>
+    </footer>`;
+}
+
+document.title = SITE.brand;
+const app = document.getElementById("app");
+app.innerHTML = draftBar() + header() + `<main id="top">${hero()}${about()}${shop()}${coaching()}${faq()}</main>` + footer();
+
+const menuBtn = document.getElementById("menu-btn");
+const nav = document.getElementById("site-nav");
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "Close" : "Menu";
+}
+menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+
+if (location.hash.length > 1) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) target.scrollIntoView();
+}
+</script>
+</body>
+</html>
