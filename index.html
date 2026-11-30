@@ -9,6 +9,8 @@
 <meta property="og:title" content="Now Together">
 <meta property="og:description" content="Training plans, recipes and habit guides from Tatiana Nelson, who competes in NPC Bikini, Masters 45+.">
 <meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&display=swap">
@@ -106,8 +108,9 @@ a.btn-gold:hover { background: var(--on-night); border-color: var(--on-night); }
 .brand {
   font: 400 1.75rem/1 var(--display); letter-spacing: 0.05em; text-transform: uppercase;
   text-decoration: none; padding-block: 0.5rem;
+  display: inline-flex; align-items: center; gap: 0.6rem;
 }
-.brand img { height: 38px; width: auto; }
+.brand img { height: 40px; width: 40px; }
 .menu-btn {
   background: none; border: 0; color: var(--ink); cursor: pointer;
   font: 600 0.75rem/1 var(--text); letter-spacing: 0.14em; text-transform: uppercase;
@@ -291,7 +294,7 @@ const SITE = {
   draft: false,
   brand: "Now Together",
   owner: "Tatiana Nelson",
-  logo: "",
+  logo: "logo.png",
   instagram: "https://www.instagram.com/nowt.ogether1/",
   instagramHandle: "@nowt.ogether1",
   email: "",
@@ -436,7 +439,7 @@ function draftBar() {
 }
 
 function header() {
-  const brand = SITE.logo ? `<img src="${esc(SITE.logo)}" alt="${esc(SITE.brand)}">` : esc(SITE.brand);
+  const brand = (SITE.logo ? `<img src="${esc(SITE.logo)}" alt="" width="40" height="40">` : "") + `<span>${esc(SITE.brand)}</span>`;
   return `
     <header class="site-header">
       <div class="wrap bar">
